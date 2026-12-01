@@ -6,6 +6,8 @@ from .config import DATA
 
 
 PROFILE = {
+    "nombre": "NovaTec Soluciones SAC (empresa ficticia de demostración)",
+    "ubicacion": "Lima, Perú",
     "tipo": "MYPE tecnológica",
     "experiencia": "Entre 1 y 3 años",
     "capacidad_maxima": 100000,

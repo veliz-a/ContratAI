@@ -29,14 +29,7 @@ with st.sidebar:
         st.success("Gemini configurado")
     else:
         st.error("Falta GEMINI_API_KEY en el archivo .env")
-    st.markdown(
-        "**Ejemplos**\n"
-        "- ¿A qué contrataciones podría postular mi empresa?\n"
-        "- ¿Qué entidades contratan servicios de soporte técnico?\n"
-        "- ¿Quiénes son los proveedores con más adjudicaciones?\n"
-        "- ¿Cómo puedo acceder a contratos de mayor valor?\n"
-        "- ¿Qué dice la normativa sobre las obligaciones del proveedor?"
-    )
+    st.caption("Empresa simulada: **NovaTec Soluciones SAC** (ficticia)")
     load_awards()
     if SOURCE["oficial"]:
         st.info(f"Adjudicaciones: datos oficiales OECE ({SOURCE['dataset']})")
@@ -71,7 +64,24 @@ for msg in st.session_state.messages:
         st.markdown(msg["content"])
         render_extras(msg)
 
-if question := st.chat_input("Escribe tu pregunta..."):
+SUGERENCIAS = [
+    "¿A qué contrataciones podría postular mi empresa?",
+    "¿Qué entidades contratan servicios de soporte técnico?",
+    "¿Quiénes son los proveedores con más adjudicaciones?",
+    "¿Cómo puedo acceder a contratos de mayor valor?",
+    "¿Qué dice la normativa sobre las obligaciones del proveedor?",
+]
+
+with st.bottom:
+    elegida = st.pills(
+        "Preguntas sugeridas",
+        SUGERENCIAS,
+        key=f"sugerencia_{len(st.session_state.messages)}",
+        label_visibility="collapsed",
+    )
+    escrita = st.chat_input("Escribe tu pregunta...")
+
+if question := (escrita or elegida):
     history = list(st.session_state.messages)
     st.session_state.messages.append({"role": "user", "content": question})
     with st.chat_message("user"):

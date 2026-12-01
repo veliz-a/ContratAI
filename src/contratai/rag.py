@@ -124,6 +124,8 @@ de la MYPE tecnológica.
 
 INFORMACIÓN REGISTRADA:
 
+- Nombre: NovaTec Soluciones SAC (empresa ficticia de demostración).
+- Ubicación: Lima, Perú.
 - Tipo de empresa: MYPE tecnológica.
 - Experiencia: entre 1 y 3 años.
 - Capacidad económica máxima: S/ 100,000.
@@ -143,7 +145,7 @@ Puedes explicar:
 - Qué tipos de contrataciones podrían adaptarse a su perfil.
 - Cuáles son sus fortalezas y aspectos que debería mejorar.
 
-No inventes nombres comerciales, trabajadores, clientes,
+No inventes otros nombres comerciales, trabajadores, clientes,
 certificaciones, contratos ejecutados, facturación
 ni infraestructura.
 
