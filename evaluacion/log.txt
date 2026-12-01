@@ -1,0 +1,15 @@
+¿A qué contrataciones podría postular mi empresa? oportunidades 3.4 5 4
+¿Qué oportunidades hay para alquiler de laptops? oportunidades 2.6 6 5
+¿Qué entidades contratan servicios de soporte técnico? entidades 2.8 21 20
+¿Qué instituciones públicas compran mantenimiento de computadoras? entidades 2.7 21 20
+¿Quiénes son los proveedores con más adjudicaciones? competidores 2.6 16 16
+¿Quién es mi competencia en soporte técnico? competidores 2.6 14 12
+¿Cómo puedo acceder a contratos de mayor valor? crecimiento 3.0 3 2
+¿Qué conductas pueden generar sanciones a un proveedor? sanciones 0.1 0 0
+Gemini no disponible. Reintento 1/3 en 2 segundos.
+Gemini no disponible. Reintento 1/3 en 2 segundos.
+Gemini no disponible. Reintento 2/3 en 4 segundos.
+¿Qué dice la normativa sobre las obligaciones del proveedor? normativa 13.3 0 0
+¿Qué establece la Ley 32069 sobre el registro nacional de proveedores? normativa 1.7 0 0
+¿Qué servicios ofrece mi empresa? empresa 1.4 1 0
+¿Quién ganó el último mundial de fútbol? fuera_alcance 0.0 0 0

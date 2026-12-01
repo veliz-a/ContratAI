@@ -188,20 +188,24 @@ def route(question):
     ]):
         return "normativa"
 
-    # 3. Competidores
+    # 3. Competidores ("quién ganó" solo cuenta si habla de contratos,
+    # para no confundir "¿quién ganó el mundial?").
+    dominio = any(x in q for x in [
+        "contrat", "licitac", "adjudic", "proceso", "buena pro", "concurso"
+    ])
     if any(x in q for x in [
-        "competidor", "proveedor", "quién ganó",
-        "quien gano", "quiénes ganaron",
-        "quienes ganaron", "empresas que ganaron",
-        "quién obtuvo", "quien obtuvo"
-    ]):
+        "competidor", "competencia", "proveedor", "empresas que ganaron"
+    ]) or (dominio and any(x in q for x in [
+        "quién ganó", "quien gano", "quiénes ganaron",
+        "quienes ganaron", "quién obtuvo", "quien obtuvo"
+    ])):
         return "competidores"
 
     # 4. Entidades
     if any(x in q for x in [
         "entidad", "instituci", "quién contrata",
         "quien contrata", "quienes contratan",
-        "quiénes contratan", "organismo público",
+        "quiénes contratan", "organismo público", "compran",
         "organismos públicos"
     ]):
         return "entidades"
@@ -216,6 +220,11 @@ def route(question):
         "escalar"
     ]):
         return "crecimiento"
+
+    # 6a. "¿A qué puede postular mi empresa?" es una oportunidad,
+    # aunque mencione "mi empresa".
+    if any(x in q for x in ["postular", "oportunidad", "convocatoria"]):
+        return "oportunidades"
 
     # 6. Perfil de la empresa
     if any(x in q for x in [
