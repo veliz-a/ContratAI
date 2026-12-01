@@ -64,3 +64,16 @@ Los datos provienen de portales públicos del Estado peruano; revisa los términ
 ## Equipo
 
 Grupo 2
+## Cómo ejecutar (Streamlit)
+
+```bash
+uv sync                      # o: pip install -r requirements.txt
+cp .env.example .env         # y coloca tu GEMINI_API_KEY
+uv run streamlit run streamlit_app.py
+```
+
+Abre http://localhost:8501.
+
+- **Normativa:** la Ley 32069 y su Reglamento están en `data/normativa/`. Para búsqueda semántica ejecuta una vez `uv run python build_embeddings.py` (~20 min con el plan gratuito); sin eso se usa búsqueda léxica BM25.
+- **Datos oficiales:** coloca `CONOSCE_ADJUDICACIONES*.xlsx` del Portal de Datos Abiertos del OECE en `data/raw/` y la app lo usará en lugar de los CSV sintéticos de `data/demo/`.
+- **Guion de presentación:** [GUION_DEMO.md](GUION_DEMO.md). La versión Flask original sigue disponible con `uv run python app_flask.py`. Detalles del prototipo RAG en [docs_prototipo_rag.md](docs_prototipo_rag.md).

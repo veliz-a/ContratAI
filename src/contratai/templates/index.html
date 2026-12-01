@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ContratAI | Asistente de Contrataciones Públicas</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Bibliotecas para interpretar Markdown de Gemini -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- ENCABEZADO -->
+        <header class="header">
+            <div class="brand">
+                <div class="brand-icon">C</div>
+
+                <div class="brand-info">
+                    <h1>ContratAI</h1>
+                    <p>Inteligencia para las contrataciones públicas</p>
+                </div>
+            </div>
+
+            <div class="connection">
+                <span class="status-dot"></span>
+                <span id="status">Conectando...</span>
+            </div>
+        </header>
+
+
+        <!-- PRESENTACIÓN -->
+        <section class="welcome">
+            <h2>¡Bienvenido a ContratAI!</h2>
+
+            <p>
+                Tu asistente inteligente especializado en contrataciones
+                públicas peruanas. Analiza oportunidades, entidades,
+                competidores y estrategias para hacer crecer tu empresa.
+            </p>
+        </section>
+
+
+        <!-- PREGUNTAS DE DEMOSTRACIÓN -->
+        <section class="examples-section">
+
+            <h3>¿Qué deseas consultar?</h3>
+
+            <div class="examples">
+
+                <button type="button">
+                    ¿A qué contrataciones podría postular?
+                </button>
+
+                <button type="button">
+                    ¿Qué entidades contratan soporte técnico?
+                </button>
+
+                <button type="button">
+                    ¿Quiénes son nuestros competidores?
+                </button>
+
+                <button type="button">
+                    ¿Cómo podemos crecer hacia contratos mayores?
+                </button>
+
+                <button type="button">
+                    ¿Qué sanciones debemos evitar?
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- ÁREA DEL CHAT -->
+        <section class="chat-section">
+
+            <div class="chat-header">
+                <div>
+                    <h3>Asistente ContratAI</h3>
+                    <p>Consulta información y recibe recomendaciones</p>
+                </div>
+
+                <span class="assistant-label">Gemini AI</span>
+            </div>
+
+
+            <!-- Aquí aparecen las conversaciones -->
+            <div id="chat" class="chat">
+
+                <div class="bubble bot">
+                    ¡Hola! Soy ContratAI.
+
+                    Puedo ayudarte a identificar oportunidades
+                    de contratación, analizar entidades y proveedores,
+                    y desarrollar estrategias para tu empresa.
+
+                    Selecciona una de las preguntas sugeridas
+                    o escribe tu propia consulta.
+                </div>
+
+            </div>
+
+
+            <!-- FORMULARIO DE CONSULTA -->
+            <form id="form" class="chat-form">
+
+                <input
+                    type="text"
+                    id="message"
+                    name="message"
+                    placeholder="Escribe tu pregunta sobre contrataciones públicas..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" id="send">
+                    Enviar
+                </button>
+
+            </form>
+
+            <p class="chat-disclaimer">
+                ContratAI es una herramienta demostrativa.
+                Verifica la información en las fuentes oficiales
+                antes de tomar decisiones de contratación.
+            </p>
+
+        </section>
+
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="footer">
+            <p>
+                ContratAI © 2026 |
+                Asistente de inteligencia para contrataciones públicas
+            </p>
+        </footer>
+
+    </main>
+
+
+    <!-- Cargar JavaScript después de las bibliotecas Markdown -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>

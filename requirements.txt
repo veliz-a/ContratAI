@@ -4,3 +4,9 @@ openpyxl
 pandas
 requests
 urllib3
+streamlit
+google-genai>=1.30.0
+numpy
+python-dotenv
+pypdf>=5.0
+Flask>=3.0,<4
